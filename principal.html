@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel Principal</title>
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { background:#f0f2f5; font-family:Arial,sans-serif; }
+        header { background:#4361ee; color:white; padding:20px 40px;
+                 display:flex; justify-content:space-between; align-items:center; }
+        .main { display:flex; justify-content:center; align-items:center; min-height:80vh; }
+        .card { background:white; padding:50px; border-radius:12px;
+                text-align:center; box-shadow:0 4px 20px rgba(0,0,0,0.1); width:400px; }
+        .card h2 { color:#1a1a2e; margin-bottom:10px; }
+        .card p  { color:#777; margin-bottom:30px; }
+        .btn { display:inline-block; padding:14px 28px; border-radius:8px;
+               text-decoration:none; font-size:16px; margin:8px;
+               cursor:pointer; border:none; }
+        .btn-primary { background:#4361ee; color:white; }
+        .btn-danger  { background:#e63946; color:white; }
+    </style>
+</head>
+<body>
+<header>
+    <h1>Panel Principal</h1>
+    <span id="headerNombre"></span>
+</header>
+<div class="main">
+    <div class="card">
+        <h2 id="bienvenida">¡Bienvenido!</h2>
+        <p>Selecciona una opción del sistema</p>
+        <a href="buscador.html" class="btn btn-primary"> Buscar Producto</a><br>
+        <button class="btn btn-danger" onclick="salir()"> Salir del Sistema</button>
+    </div>
+</div>
+<script>
+const BACKEND = 'https://examen-parcial-2-czvq.onrender.com'
+const nombre = localStorage.getItem('nombre') || 'Usuario'
+document.getElementById('bienvenida').textContent = `¡Bienvenido, ${nombre}!`
+document.getElementById('headerNombre').textContent = ` ${nombre}`
+
+async function salir() {
+    await fetch(`${BACKEND}/api/logout`, { method:'POST', credentials:'include' })
+    localStorage.removeItem('nombre')
+    window.location.href = 'login.html'
+}
+</script>
+</body>
+</html>

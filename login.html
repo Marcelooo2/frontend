@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - Sistema</title>
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { background:linear-gradient(135deg,#1a1a2e,#16213e);
+               display:flex; justify-content:center; align-items:center;
+               min-height:100vh; font-family:Arial,sans-serif; }
+        .card { background:white; padding:40px; border-radius:12px;
+                width:360px; box-shadow:0 10px 30px rgba(0,0,0,0.4); }
+        h2 { text-align:center; color:#1a1a2e; margin-bottom:25px; }
+        label { display:block; margin-bottom:5px; color:#555; font-size:14px; }
+        input { width:100%; padding:10px 14px; border:1px solid #ddd;
+                border-radius:6px; margin-bottom:18px; font-size:15px; }
+        button { width:100%; padding:12px; background:#4361ee;
+                 color:white; border:none; border-radius:6px; font-size:16px; cursor:pointer; }
+        button:hover { background:#3a0ca3; }
+        .error { color:red; text-align:center; margin-bottom:15px; font-size:14px; }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h2> Iniciar Sesión</h2>
+    <div id="error" class="error" style="display:none"></div>
+    <label>Usuario</label>
+    <input type="text" id="username" placeholder="Ingrese usuario">
+    <label>Contraseña</label>
+    <input type="password" id="password" placeholder="Ingrese contraseña">
+    <button onclick="login()">Ingresar</button>
+</div>
+<script>
+const BACKEND = 'https://examen-parcial-2-czvq.onrender.com'
+
+async function login() {
+    const username = document.getElementById('username').value
+    const password = document.getElementById('password').value
+    const res = await fetch(`${BACKEND}/api/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({ username, password })
+    })
+    const data = await res.json()
+    if (data.ok) {
+        localStorage.setItem('nombre', data.nombre)
+        window.location.href = 'principal.html'
+    } else {
+        const err = document.getElementById('error')
+        err.style.display = 'block'
+        err.textContent = data.error
+    }
+}
+</script>
+</body>
+</html>
